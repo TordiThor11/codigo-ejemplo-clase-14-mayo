@@ -1,22 +1,19 @@
+
+import java.util.List;//estructura de datos ListaEnlazada, ArrayList, LinkedList, etc.
+
 public class App {
-    // Esta es la clase principal en la que corre el programa y suelen instanciarse
-    // las clases.
-    // Puede llamarse Main.java o App.java
-    // despues de la clase tiene un main con la firma: public static void
-    // main(String[] args){}
+
     public static void main(String[] args) throws Exception {
-        // Se crea una variable llamada persona1 de tipo Persona. Luego se le asigna el
-        // objeto creado con el constructor Persona(String nombre, int edad, int altura)
-        Persona persona1 = new Persona("Pepito", 20, 180);
-        // Persona persona2 = new Persona("Juan", 15); //Altura = -1
+        Libro draculaLibro = new Libro("Drácula", "Bram Stoker", 123456789, "Una novela gótica de terror y vampiros.");
+        Libro frankensteinLibro = new Libro("Frankenstein", "Mary Shelley", 987654321);
+        Libro elPrincipitoLibro = new Libro("El Principito", "Antoine de Saint-Exupéry", 111222333,
+                "Una historia poética sobre la amistad y la vida.");
 
-        System.out.println("La altura de " + persona1.getNombre() + " es: " + persona1.getAltura());
-        persona1.crecer(10);
-        System.out.println("La altura de " + persona1.getNombre() + " es: " + persona1.getAltura());
+        Prestamo prestamo = new Prestamo("Juan gomez", 5);
+        prestamo.reservarLibro(draculaLibro);
+        prestamo.reservarLibro(frankensteinLibro);
+        prestamo.reservarLibro(elPrincipitoLibro);
 
-        // Se animan a crear un metodo que pregunte si la persona puede subirse a un
-        // juego de circo?
-        // Pidiendo tener entre 170cm y 200cm para poder subirse.
+        prestamo.inicializarPrestamo();
     }
-
 }
